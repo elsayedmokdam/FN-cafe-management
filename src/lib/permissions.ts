@@ -1,0 +1,60 @@
+export const PERMISSIONS = {
+  DASHBOARD_VIEW: "dashboard.view",
+  CATEGORIES_VIEW: "categories.view",
+  CATEGORIES_MANAGE: "categories.manage",
+  PRODUCTS_VIEW: "products.view",
+  PRODUCTS_CREATE: "products.create",
+  PRODUCTS_EDIT: "products.edit",
+  PRODUCTS_DELETE: "products.delete",
+  INVENTORY_VIEW: "inventory.view",
+  INVENTORY_ADJUST: "inventory.adjust",
+  INGREDIENTS_VIEW: "ingredients.view",
+  INGREDIENTS_MANAGE: "ingredients.manage",
+  RECIPES_VIEW: "recipes.view",
+  RECIPES_MANAGE: "recipes.manage",
+  SUPPLIERS_VIEW: "suppliers.view",
+  SUPPLIERS_MANAGE: "suppliers.manage",
+  PURCHASES_VIEW: "purchases.view",
+  PURCHASES_CREATE: "purchases.create",
+  PURCHASES_PAY: "purchases.pay",
+  PURCHASES_RETURN: "purchases.return",
+  PURCHASES_CANCEL: "purchases.cancel",
+  SALES_VIEW: "sales.view",
+  SALES_CREATE: "sales.create",
+  SALES_DISCOUNT: "sales.discount",
+  SALES_CANCEL: "sales.cancel",
+  RETURNS_VIEW: "returns.view",
+  RETURNS_CREATE: "returns.create",
+  ORDERS_VIEW: "orders.view",
+  ORDERS_MANAGE: "orders.manage",
+  ORDERS_OVERRIDE_MODIFY: "orders.override_modify",
+  TABLES_VIEW: "tables.view",
+  TABLES_MANAGE: "tables.manage",
+  KDS_VIEW: "kds.view",
+  KDS_MANAGE: "kds.manage",
+  OFFERS_VIEW: "offers.view",
+  OFFERS_MANAGE: "offers.manage",
+  CUSTOMERS_VIEW: "customers.view",
+  CUSTOMERS_MANAGE: "customers.manage",
+  FINANCE_VIEW_PROFITS: "finance.view_profits",
+  EXPENSES_VIEW: "expenses.view",
+  EXPENSES_MANAGE: "expenses.manage",
+  SHIFTS_MANAGE: "shifts.manage",
+  SHIFTS_VIEW_ALL: "shifts.view_all",
+  REPORTS_VIEW: "reports.view",
+  REPORTS_EXPORT: "reports.export",
+  EMPLOYEES_MANAGE: "employees.manage",
+  ROLES_MANAGE: "roles.manage",
+  AUDIT_VIEW: "audit.view",
+  SETTINGS_MANAGE: "settings.manage",
+} as const;
+
+export function can(
+  user: { isAdmin?: boolean; permissions?: string[] } | null | undefined,
+  ...required: string[]
+): boolean {
+  if (!user) return false;
+  if (user.isAdmin) return true;
+  const set = new Set(user.permissions ?? []);
+  return required.some((p) => set.has(p));
+}
